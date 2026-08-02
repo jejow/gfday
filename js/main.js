@@ -1,18 +1,18 @@
 import { createLifecycle } from "./lifecycle.js?v=modular-105";
-import { createAudioController } from "./audio.js?v=modular-105";
+import { createAudioController } from "./audio.js?v=modular-107";
 import { createPreloader } from "./preloader.js?v=modular-105";
 import { createDialogueController } from "./dialogue.js?v=modular-105";
-import { createEffectsController } from "./effects.js?v=modular-105";
+import { createEffectsController } from "./effects.js?v=modular-107";
 import {
   createPuzzleController,
   createPuzzleMachine,
 } from "./puzzle.js?v=modular-105";
-import { createSceneController } from "./scene.js?v=modular-105";
+import { createSceneController } from "./scene.js?v=modular-107";
 import {
   createLibraryController,
   createLibraryMachine,
 } from "./library.js?v=modular-105";
-import { createFinalGiftController } from "./final-gift.js?v=modular-106";
+import { createFinalGiftController } from "./final-gift.js?v=modular-107";
 
 async function bootstrap() {
   const lifecycle = createLifecycle("mica-game");
@@ -66,9 +66,22 @@ async function bootstrap() {
       await preloader.refreshInteractionImages();
       await puzzle.prepareVisualLayers();
     },
-    onEnterHome: () => puzzle.start(),
+    onEnterHome: () => {
+      puzzle.start();
+      // Scene 2 dipanaskan ketika pemain sudah berada di puzzle kamar. Dengan
+      // begitu klik pintu tidak perlu menunggu decode gambar dan pixel mask.
+      lifecycle.timeout(() => {
+        if (disposed) return;
+        void library.prepare().catch((error) => {
+          console.warn("Perpustakaan belum selesai disiapkan:", error);
+        });
+      }, 2200);
+    },
     onPrepareLibrary: () => library.prepare(),
-    onEnterLibrary: () => library.start(),
+    onEnterLibrary: async () => {
+      await library.start();
+      if (!disposed) void finalGift.prepare();
+    },
     onShowFinalGift: () => finalGift.show(),
   });
 
@@ -139,7 +152,6 @@ async function bootstrap() {
     ],
   });
   if (!disposed) {
-    void finalGift.prepare();
     void scene.startProlog();
   }
 }

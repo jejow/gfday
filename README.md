@@ -25,8 +25,8 @@ tidak tersedia di versi hadiah ini.
 
 - Volume awal musik dan ambience game: 50%.
 - Volume lagu pada love locket: 50%.
-- Widget volume game tetap tersedia selama puzzle dan disembunyikan saat hadiah
-  terakhir dibuka agar tidak bertabrakan dengan pengalaman locket.
+- Widget volume game tetap tersedia selama puzzle. Saat hadiah dibuka, kontrol
+  itu diteruskan ke slider khusus di layar locket; nilai keduanya tetap sinkron.
 
 ## Struktur deploy
 

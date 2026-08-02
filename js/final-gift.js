@@ -31,12 +31,30 @@ export function createFinalGiftController({ lifecycle, audio: gameAudio }) {
   const loadingText = document.getElementById("final-gift-loading-text");
   const retryButton = document.getElementById("final-gift-retry");
   const music = document.getElementById("final-gift-music");
+  const volumeSlider = document.getElementById("final-gift-volume");
+  const volumeValue = document.getElementById("final-gift-volume-value");
 
   let letterPromise = null;
   let payloadTimer = null;
   let visualReady = false;
   let viewerStarted = false;
   let payloadId = "";
+
+  function applyGiftVolume(value, { syncGame = true } = {}) {
+    const nextVolume = Math.min(1, Math.max(0, Number(value) || 0));
+    if (music) music.volume = nextVolume;
+    if (volumeSlider) {
+      volumeSlider.value = String(nextVolume);
+      volumeSlider.style.setProperty(
+        "--gift-volume-progress",
+        `${Math.round(nextVolume * 100)}%`,
+      );
+    }
+    if (volumeValue) {
+      volumeValue.textContent = `${Math.round(nextVolume * 100)}%`;
+    }
+    if (syncGame) gameAudio.setVolume(nextVolume);
+  }
 
   function setLoading(message) {
     if (loadingText && message) loadingText.textContent = message;
@@ -125,7 +143,7 @@ export function createFinalGiftController({ lifecycle, audio: gameAudio }) {
 
     void gameAudio.fadeOutEndingTheme(1200);
     if (music) {
-      music.volume = FINAL_GIFT.musicVolume;
+      applyGiftVolume(gameAudio.getVolume(), { syncGame: false });
       music.src = absoluteUrl(FINAL_GIFT.music);
       music.load();
       void music.play().catch(() => {});
@@ -149,6 +167,7 @@ export function createFinalGiftController({ lifecycle, audio: gameAudio }) {
     root.inert = false;
     root.setAttribute("aria-hidden", "false");
     root.classList.add("final-gift-visible");
+    applyGiftVolume(gameAudio.getVolume(), { syncGame: false });
     intro?.setAttribute("aria-hidden", "false");
     scope.animationFrame(() => openButton?.focus({ preventScroll: true }));
   }
@@ -208,11 +227,16 @@ export function createFinalGiftController({ lifecycle, audio: gameAudio }) {
   }
 
   function init() {
-    if (music) music.volume = FINAL_GIFT.musicVolume;
+    applyGiftVolume(gameAudio.getVolume() ?? FINAL_GIFT.musicVolume, {
+      syncGame: false,
+    });
     scope.listen(openButton, "click", openGift);
     scope.listen(retryButton, "click", restartViewer);
     scope.listen(frame, "load", beginHandshake);
     scope.listen(window, "message", handleMessage);
+    scope.listen(volumeSlider, "input", (event) => {
+      applyGiftVolume(event.target.value);
+    });
   }
 
   function dispose() {

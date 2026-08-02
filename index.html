@@ -21,10 +21,10 @@
       fetchpriority="low"
     />
     <link rel="stylesheet" href="fonts.css?v=local-fonts-1" />
-    <link rel="stylesheet" href="style.css?v=ghibli-final-gift-49" />
+    <link rel="stylesheet" href="style.css?v=ghibli-final-gift-50" />
     <link
       rel="modulepreload"
-      href="js/main.js?v=modular-106"
+      href="js/main.js?v=modular-107"
       fetchpriority="low"
     />
     <link
@@ -1503,6 +1503,24 @@
           src="about:blank"
           allow="autoplay"
         ></iframe>
+        <div
+          id="final-gift-volume-control"
+          class="final-gift-volume-control"
+          role="group"
+          aria-label="Volume lagu hadiah"
+        >
+          <span class="final-gift-volume-icon" aria-hidden="true">♪</span>
+          <input
+            id="final-gift-volume"
+            type="range"
+            min="0"
+            max="1"
+            step="0.01"
+            value="0.5"
+            aria-label="Atur volume lagu hadiah"
+          />
+          <output id="final-gift-volume-value" for="final-gift-volume">50%</output>
+        </div>
         <div id="final-gift-loading" class="final-gift-loading" role="status">
           <span class="final-gift-spinner" aria-hidden="true"></span>
           <p id="final-gift-loading-text">Menyiapkan hadiah terakhir…</p>
@@ -1515,6 +1533,6 @@
       <audio id="final-gift-music" preload="metadata" loop></audio>
     </section>
 
-    <script type="module" src="js/main.js?v=modular-106"></script>
+    <script type="module" src="js/main.js?v=modular-107"></script>
   </body>
 </html>

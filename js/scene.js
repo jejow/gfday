@@ -7,7 +7,7 @@ import {
 import { createOpeningSequencePlayer } from "./animation.js?v=modular-105";
 
 const SCENE_ONE_DIALOGUE_DELAY_MS = 450;
-const LIBRARY_BLEND_DURATION_MS = 3600;
+const LIBRARY_BLEND_DURATION_MS = 2800;
 
 export function createSceneController({
   lifecycle,
@@ -356,9 +356,7 @@ export function createSceneController({
           })
       : Promise.resolve();
 
-    if (waitForPreparation) await libraryPreparation;
-    if (scope.disposed) return;
-
+    const blendStartedAt = performance.now();
     effects.stopFireplaceSparks();
     document.getElementById("home-fireplace-glow")?.classList.remove("visible");
     void audio.fadeOutScene1(2400);
@@ -374,7 +372,13 @@ export function createSceneController({
     scene2?.setAttribute("aria-hidden", "false");
     if (scene2) scene2.inert = false;
     if (holdTransition) return;
-    await wait(scope, LIBRARY_BLEND_DURATION_MS);
+    if (waitForPreparation) await libraryPreparation;
+    if (scope.disposed) return;
+    const remainingBlendTime = Math.max(
+      0,
+      LIBRARY_BLEND_DURATION_MS - (performance.now() - blendStartedAt),
+    );
+    await wait(scope, remainingBlendTime);
     if (scope.disposed) return;
     scene1?.classList.remove("active");
     scene1?.classList.add("hidden");

@@ -183,7 +183,9 @@ export function createEffectsController({ lifecycle }) {
     };
 
     const resize = () => {
-      animation.dpr = Math.min(window.devicePixelRatio || 1, 1.35);
+      // Kertas bergerak cepat dan lembut; DPR 1 menjaga detailnya tetap utuh
+      // sambil memangkas bandwidth canvas selama pergantian scene.
+      animation.dpr = 1;
       animation.width = Math.max(1, window.innerWidth);
       animation.height = Math.max(1, window.innerHeight);
       canvas.width = Math.round(animation.width * animation.dpr);

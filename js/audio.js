@@ -282,6 +282,10 @@ export function createAudioController({ lifecycle }) {
     applyVolume();
   }
 
+  function getVolume() {
+    return effectiveVolume();
+  }
+
   function toggleMute() {
     if (muted || volume === 0) {
       muted = false;
@@ -745,6 +749,7 @@ export function createAudioController({ lifecycle }) {
     prepare,
     unlock,
     setVolume,
+    getVolume,
     toggleMute,
     playScene0,
     fadeOutScene0,
