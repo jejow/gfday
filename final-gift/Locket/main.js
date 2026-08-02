@@ -54,7 +54,16 @@ let activeCamera = fallbackCamera;
 let blenderCamera = null;
 
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+function getAdaptivePixelRatio() {
+  const compactDevice =
+    window.matchMedia("(pointer: coarse)").matches || window.innerWidth <= 900;
+  // 1.5x tetap tajam pada layar ponsel, tetapi mengurangi beban fill-rate
+  // WebGL yang biasanya menjadi sumber panas dan frame drop pada perangkat kecil.
+  return Math.min(window.devicePixelRatio || 1, compactDevice ? 1.5 : 2);
+}
+
+renderer.setPixelRatio(getAdaptivePixelRatio());
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 
 // ── Clock / Controls ──────────────────────────────────────────────────────────
@@ -1402,14 +1411,17 @@ function buildLetterPaperOverlay() {
 }
 
 function resize() {
-  const w = window.innerWidth;
-  const h = window.innerHeight;
+  const bounds = canvas.getBoundingClientRect();
+  const w = Math.max(1, Math.round(bounds.width || window.innerWidth));
+  const h = Math.max(1, Math.round(bounds.height || window.innerHeight));
+  renderer.setPixelRatio(getAdaptivePixelRatio());
   activeCamera.aspect = w / h;
   activeCamera.updateProjectionMatrix();
   renderer.setSize(w, h, false);
 }
 window.addEventListener('resize', resize);
 window.addEventListener('orientationchange', resize);
+window.visualViewport?.addEventListener('resize', resize);
 resize();
 
 function animate() {

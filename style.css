@@ -3,13 +3,29 @@
   padding: 0;
   box-sizing: border-box;
 }
+html,
 body {
+  width: 100%;
+  height: 100%;
+}
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
   background-color: #000;
   color: #fff;
   font-family: "Pixelify Sans", sans-serif;
   font-weight: 500;
   overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: manipulation;
   user-select: none;
+}
+
+button,
+input,
+[role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 img,
 .sprite {
@@ -22,8 +38,9 @@ img,
   position: absolute;
   top: 0;
   left: 0;
-  width: 100vw;
+  width: 100%;
   height: 100vh;
+  height: 100dvh;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -872,8 +889,9 @@ img,
   position: fixed;
   top: 0;
   left: 0;
-  width: 100vw;
+  width: 100%;
   height: 100vh;
+  height: 100dvh;
   background: radial-gradient(
     circle,
     #fdfbf7 20%,
@@ -895,8 +913,9 @@ img,
   position: fixed;
   top: 0;
   left: 0;
-  width: 100vw;
+  width: 100%;
   height: 100vh;
+  height: 100dvh;
   pointer-events: none;
   z-index: 999;
   overflow: hidden;
@@ -1356,8 +1375,8 @@ img,
 /* Ghibli-themed Volume Controller */
 #volume-widget {
   position: fixed;
-  top: 20px;
-  left: 20px;
+  top: max(12px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
   z-index: 2000;
   display: flex;
   align-items: center;
@@ -1451,8 +1470,9 @@ img,
   position: fixed;
   top: 0;
   left: 0;
-  width: 100vw;
+  width: 100%;
   height: 100vh;
+  height: 100dvh;
   background: rgba(15, 9, 6, 0.95);
   backdrop-filter: blur(8px);
   display: flex;
@@ -1480,6 +1500,9 @@ img,
   width: 90%;
   text-align: center;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .restriction-icon {
@@ -1514,9 +1537,31 @@ img,
   display: none;
 }
 
-#btn-fullscreen {
+#btn-fullscreen,
+#btn-continue {
   font-size: 0.75rem;
   padding: 12px 28px;
+}
+
+.restriction-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.ghibli-btn-secondary {
+  background: #806247;
+  box-shadow:
+    0 5px 0 #4f3827,
+    0 8px 15px rgba(0, 0, 0, 0.34);
+}
+
+.ghibli-btn-secondary:hover {
+  background: #957457;
+  box-shadow:
+    0 7px 0 #4f3827,
+    0 12px 20px rgba(0, 0, 0, 0.42);
 }
 
 #fullscreen-error {
@@ -1543,8 +1588,9 @@ img,
   position: fixed;
   top: 0;
   left: 0;
-  width: 100vw;
+  width: 100%;
   height: 100vh;
+  height: 100dvh;
   background: radial-gradient(
     circle,
     #fdfbf7 20%,
@@ -2023,7 +2069,7 @@ img,
 }
 
 #scene-1.library-scene-blend-out {
-  animation: librarySceneBlendOut 3.6s cubic-bezier(0.3, 0.62, 0.28, 1) both;
+  animation: librarySceneBlendOut 2.8s cubic-bezier(0.3, 0.62, 0.28, 1) both;
   will-change: opacity;
 }
 
@@ -2042,11 +2088,11 @@ img,
     ),
     linear-gradient(142deg, transparent 20%, rgba(255, 239, 200, 0.2) 52%, transparent 78%);
   mix-blend-mode: soft-light;
-  animation: librarySceneOneColorBridge 3.6s ease-in-out both;
+  animation: librarySceneOneColorBridge 2.8s ease-in-out both;
 }
 
 #scene-2.library-scene-blend-in {
-  animation: librarySceneCrossBlendIn 3.6s cubic-bezier(0.3, 0.62, 0.28, 1)
+  animation: librarySceneCrossBlendIn 2.8s cubic-bezier(0.3, 0.62, 0.28, 1)
     both;
   will-change: opacity;
 }
@@ -2066,7 +2112,7 @@ img,
     ),
     linear-gradient(180deg, rgba(255, 243, 214, 0.12), rgba(54, 31, 18, 0.1));
   mix-blend-mode: soft-light;
-  animation: librarySceneBlendWash 3.6s ease-in-out forwards;
+  animation: librarySceneBlendWash 2.8s ease-in-out forwards;
 }
 
 @keyframes librarySceneBlendOut {
@@ -3740,8 +3786,9 @@ img,
   position: fixed;
   top: 0;
   left: 0;
-  width: 100vw;
+  width: 100%;
   height: 100vh;
+  height: 100dvh;
   z-index: 119;
   display: none;
   cursor: default;
@@ -3884,8 +3931,8 @@ body.final-gift-active #dialogue-blocker {
 
 .final-gift-volume-control {
   position: absolute;
-  right: clamp(14px, 2.2vw, 28px);
-  bottom: clamp(14px, 2.2vw, 28px);
+  right: max(clamp(14px, 2.2vw, 28px), env(safe-area-inset-right));
+  bottom: max(clamp(14px, 2.2vw, 28px), env(safe-area-inset-bottom));
   z-index: 6;
   display: grid;
   grid-template-columns: 34px minmax(110px, 160px) 42px;
@@ -4042,5 +4089,270 @@ body.final-gift-active #dialogue-blocker {
   .final-gift-volume-icon {
     width: 30px;
     height: 30px;
+  }
+}
+
+/* --- Adaptive viewport support (visual composition remains unchanged) --- */
+@media (max-width: 900px) {
+  .opening-card {
+    width: min(92%, 650px);
+    padding-inline: 12px;
+  }
+
+  #scene-0 h1 {
+    font-size: clamp(2rem, 7vw, 3.2rem);
+  }
+
+  #scene-0 .subtitle {
+    margin-bottom: clamp(24px, 6vh, 45px);
+    font-size: clamp(1rem, 3.5vw, 1.4rem);
+  }
+
+  #search-prompt {
+    top: max(3.5%, calc(env(safe-area-inset-top) + 8px));
+    width: min(560px, calc(100% - 24px));
+  }
+
+  #library-guide {
+    top: max(3.2%, calc(env(safe-area-inset-top) + 8px));
+    width: min(650px, calc(100% - 24px));
+  }
+
+  #dialogue-container {
+    bottom: max(clamp(16px, 15vh, 100px), calc(env(safe-area-inset-bottom) + 8px));
+    width: min(94%, 660px);
+  }
+
+  #dialogue-box {
+    margin-left: clamp(145px, 28vw, 220px);
+    width: calc(100% - clamp(145px, 28vw, 220px));
+    min-height: 110px;
+    padding: 18px 22px;
+  }
+
+  #char-mica-animation,
+  #game-over-mica {
+    left: calc(50% - min(47vw, 330px));
+    width: clamp(180px, 30vw, 280px);
+    height: clamp(319px, 53.15vw, 496px);
+  }
+
+  #dialogue-text {
+    font-size: clamp(0.95rem, 2.7vw, 1.2rem);
+  }
+
+  .restriction-card {
+    width: min(92%, 500px);
+    padding: clamp(24px, 6vw, 40px);
+  }
+}
+
+@media (max-width: 620px) {
+  #scene-0 h1 {
+    margin-bottom: 10px;
+    font-size: clamp(1.55rem, 8vw, 2.15rem);
+  }
+
+  #scene-0 .subtitle {
+    margin-bottom: 22px;
+    font-size: clamp(0.78rem, 4vw, 1rem);
+  }
+
+  .ghibli-btn {
+    min-height: 44px;
+    padding: 10px 19px;
+    font-size: 0.78rem;
+  }
+
+  .restriction-icon {
+    margin-bottom: 12px;
+  }
+
+  .restriction-icon svg {
+    width: 48px;
+    height: 48px;
+  }
+
+  .restriction-card h2 {
+    margin-bottom: 12px;
+    font-size: 1.25rem;
+  }
+
+  .restriction-card p {
+    margin-bottom: 18px;
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  .restriction-actions {
+    gap: 9px;
+  }
+
+  #btn-fullscreen,
+  #btn-continue {
+    flex: 1 1 170px;
+    padding-inline: 13px;
+  }
+
+  #search-prompt,
+  #library-guide {
+    width: calc(100% - 16px);
+    gap: 6px 8px;
+    padding: 9px 9px 8px 12px;
+    border-width: 2px;
+  }
+
+  #puzzle-objective-step,
+  #library-objective-step {
+    font-size: 0.58rem;
+  }
+
+  #puzzle-objective-text,
+  #library-objective-text {
+    font-size: 0.78rem;
+  }
+
+  #puzzle-clue-text {
+    font-size: 0.64rem;
+  }
+
+  #puzzle-hint-button,
+  #puzzle-reread-button,
+  #library-hint-button,
+  #library-reread-card {
+    min-width: 82px;
+    min-height: 36px;
+    padding: 6px 8px;
+    font-size: 0.64rem;
+  }
+
+  #dialogue-container {
+    bottom: max(clamp(8px, 8vh, 45px), calc(env(safe-area-inset-bottom) + 5px));
+    width: 96%;
+  }
+
+  #dialogue-box {
+    margin-left: clamp(104px, 29vw, 150px);
+    width: calc(100% - clamp(104px, 29vw, 150px));
+    min-height: 86px;
+    padding: 12px 13px 18px;
+    border-width: 3px;
+    outline-width: 3px;
+    outline-offset: -6px;
+  }
+
+  #dialogue-box::before {
+    left: -16px;
+    border-width: 10px 13px 10px 0;
+  }
+
+  #dialogue-box::after {
+    left: -10px;
+    border-width: 8px 11px 8px 0;
+  }
+
+  #char-mica-animation,
+  #game-over-mica {
+    left: 2vw;
+    width: clamp(120px, 28vw, 165px);
+    height: clamp(213px, 49.6vw, 292px);
+  }
+
+  #dialogue-text {
+    font-size: clamp(0.74rem, 3.2vw, 0.92rem);
+    line-height: 1.35;
+  }
+
+  .dialogue-prompt {
+    right: 10px;
+    bottom: 7px;
+    font-size: 0.58rem;
+  }
+
+  .prolog-text {
+    font-size: clamp(1.35rem, 7vw, 2rem);
+  }
+
+  .final-gift-volume-control {
+    right: max(8px, env(safe-area-inset-right));
+    bottom: max(8px, env(safe-area-inset-bottom));
+  }
+}
+
+/* Layar ponsel landscape mempunyai tinggi pendek meski lebarnya cukup besar. */
+@media (max-height: 700px) and (min-width: 621px) {
+  #scene-0 h1 {
+    margin-bottom: 7px;
+    font-size: clamp(1.65rem, 7vh, 2.55rem);
+  }
+
+  #scene-0 .subtitle {
+    margin-bottom: 18px;
+    font-size: clamp(0.85rem, 3.2vh, 1.12rem);
+  }
+
+  #dialogue-container {
+    bottom: max(12px, calc(env(safe-area-inset-bottom) + 5px));
+    width: min(88%, 620px);
+  }
+
+  #dialogue-box {
+    margin-left: 175px;
+    width: calc(100% - 175px);
+    min-height: 92px;
+    padding: 13px 17px 18px;
+  }
+
+  #char-mica-animation,
+  #game-over-mica {
+    left: calc(50% - min(44vw, 310px));
+    width: 185px;
+    height: 328px;
+  }
+
+  #dialogue-text {
+    font-size: 0.9rem;
+  }
+
+  .restriction-card {
+    padding-block: 20px;
+  }
+
+  .restriction-icon {
+    margin-bottom: 8px;
+  }
+
+  .restriction-icon svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  .restriction-card h2 {
+    margin-bottom: 9px;
+  }
+
+  .restriction-card p {
+    margin-bottom: 14px;
+    line-height: 1.35;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  button,
+  input[type="range"] {
+    min-height: 44px;
+  }
+
+  #volume-widget:hover #volume-slider-container {
+    width: 0;
+  }
+
+  #volume-widget:focus-within #volume-slider-container {
+    width: 130px;
+  }
+
+  #volume-btn {
+    min-width: 32px;
+    min-height: 32px;
   }
 }

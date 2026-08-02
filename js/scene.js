@@ -31,11 +31,8 @@ export function createSceneController({
   const transition = document.getElementById("transition-overlay");
   const libraryBlendPapers = document.getElementById("library-blend-papers");
   const restriction = document.getElementById("restriction-overlay");
-  const mobileMessage = document.getElementById("restriction-mobile-msg");
-  const fullscreenMessage = document.getElementById(
-    "restriction-fullscreen-msg",
-  );
   const fullscreenButton = document.getElementById("btn-fullscreen");
+  const continueButton = document.getElementById("btn-continue");
   const fullscreenError = document.getElementById("fullscreen-error");
   const openingPlayer = createOpeningSequencePlayer({
     lifecycle: scope,
@@ -55,6 +52,7 @@ export function createSceneController({
   let libraryTransitionStarted = false;
   let endingStarted = false;
   let homePreparationPromise = null;
+  let entryAccepted = false;
 
   function setTransitionPhase(phase) {
     if (document.body) document.body.dataset.transitionPhase = phase;
@@ -288,25 +286,21 @@ export function createSceneController({
     );
   }
 
+  function acceptEntry() {
+    entryAccepted = true;
+    restriction?.classList.remove("restriction-active");
+    restriction?.setAttribute("aria-hidden", "true");
+    if (restriction) restriction.inert = true;
+    setFullscreenError();
+    void audio.unlock();
+  }
+
   function checkRestrictions() {
     if (!restriction) return;
-    const mobile =
-      /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
-        navigator.userAgent,
-      ) ||
-      (window.innerWidth < 1024 &&
-        ("ontouchstart" in window || navigator.maxTouchPoints > 0));
-
-    mobileMessage?.classList.toggle("restriction-msg-hidden", !mobile);
-    fullscreenMessage?.classList.toggle(
-      "restriction-msg-hidden",
-      mobile || isFullscreen(),
-    );
-    restriction.classList.toggle(
-      "restriction-active",
-      mobile || !isFullscreen(),
-    );
-    if (isFullscreen()) setFullscreenError();
+    if (isFullscreen()) acceptEntry();
+    restriction.classList.toggle("restriction-active", !entryAccepted);
+    restriction.setAttribute("aria-hidden", String(entryAccepted));
+    restriction.inert = entryAccepted;
   }
 
   async function requestFullscreen() {
@@ -319,9 +313,9 @@ export function createSceneController({
       root.mozRequestFullScreen ||
       root.msRequestFullscreen;
     if (!request) {
-      setFullscreenError(
-        "Browser ini belum bisa membuka layar penuh. Coba lewat Chrome, Edge, atau Firefox versi terbaru.",
-      );
+      // iPhone/iPad dan beberapa in-app browser tidak menyediakan Fullscreen
+      // API. Tetap izinkan permainan berjalan pada viewport yang tersedia.
+      acceptEntry();
       return;
     }
 
@@ -329,6 +323,7 @@ export function createSceneController({
     fullscreenButton.setAttribute("aria-busy", "true");
     try {
       await Promise.resolve(request.call(root));
+      acceptEntry();
       checkRestrictions();
     } catch (error) {
       setFullscreenError(
@@ -429,6 +424,7 @@ export function createSceneController({
     if (scene2) scene2.inert = true;
     scope.listen(startButton, "click", startTransition);
     scope.listen(fullscreenButton, "click", requestFullscreen);
+    scope.listen(continueButton, "click", acceptEntry);
     for (const eventName of [
       "fullscreenchange",
       "webkitfullscreenchange",

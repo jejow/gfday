@@ -2,7 +2,10 @@
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
     <title>A Letter for Mica</title>
     <link rel="icon" href="asset/custom/cozy_pixel_envelope.png" type="image/png" />
     <link
@@ -21,10 +24,10 @@
       fetchpriority="low"
     />
     <link rel="stylesheet" href="fonts.css?v=local-fonts-1" />
-    <link rel="stylesheet" href="style.css?v=ghibli-final-gift-50" />
+    <link rel="stylesheet" href="style.css?v=ghibli-responsive-51" />
     <link
       rel="modulepreload"
-      href="js/main.js?v=modular-107"
+      href="js/main.js?v=modular-109"
       fetchpriority="low"
     />
     <link
@@ -42,30 +45,7 @@
     <!-- Device and Fullscreen Restriction Overlay -->
     <div id="restriction-overlay" class="restriction-active">
       <div class="restriction-card">
-        <div id="restriction-mobile-msg" class="restriction-msg-hidden">
-          <div class="restriction-icon">
-            <svg
-              viewBox="0 0 24 24"
-              width="64"
-              height="64"
-              fill="none"
-              stroke="#5a3c26"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-              <line x1="8" y1="21" x2="16" y2="21"></line>
-              <line x1="12" y1="17" x2="12" y2="21"></line>
-            </svg>
-          </div>
-          <h2>Petualangan Ini Butuh Layar Lebih Luas</h2>
-          <p>
-            Buka lewat laptop atau PC, ya. Dunia kecil ini punya banyak detail
-            yang akan lebih nyaman dilihat di layar lebar.
-          </p>
-        </div>
-        <div id="restriction-fullscreen-msg" class="restriction-msg-hidden">
+        <div id="restriction-fullscreen-msg">
           <div class="restriction-icon">
             <svg viewBox="0 0 24 24" width="64" height="64" fill="#6b4d3a">
               <path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" />
@@ -73,12 +53,18 @@
           </div>
           <h2>Masuk ke Dunia Mimpi</h2>
           <p>
-            Gunakan layar penuh supaya cahaya, suara, dan setiap petunjuknya
-            terasa lebih dekat.
+            Dunia kecil ini bisa dibuka dari ponsel, tablet, maupun komputer.
+            Gunakan layar penuh agar lebih dekat, atau lanjutkan dengan ukuran
+            layar yang sekarang.
           </p>
-          <button id="btn-fullscreen" class="ghibli-btn">
-            Masuk Layar Penuh
-          </button>
+          <div class="restriction-actions">
+            <button id="btn-fullscreen" class="ghibli-btn">
+              Masuk Layar Penuh
+            </button>
+            <button id="btn-continue" class="ghibli-btn ghibli-btn-secondary">
+              Lanjutkan di Sini
+            </button>
+          </div>
           <p
             id="fullscreen-error"
             class="fullscreen-error-hidden"
@@ -1533,6 +1519,6 @@
       <audio id="final-gift-music" preload="metadata" loop></audio>
     </section>
 
-    <script type="module" src="js/main.js?v=modular-107"></script>
+    <script type="module" src="js/main.js?v=modular-109"></script>
   </body>
 </html>

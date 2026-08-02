@@ -7,12 +7,12 @@ import {
   createPuzzleController,
   createPuzzleMachine,
 } from "./puzzle.js?v=modular-105";
-import { createSceneController } from "./scene.js?v=modular-107";
+import { createSceneController } from "./scene.js?v=modular-109";
 import {
   createLibraryController,
   createLibraryMachine,
 } from "./library.js?v=modular-105";
-import { createFinalGiftController } from "./final-gift.js?v=modular-107";
+import { createFinalGiftController } from "./final-gift.js?v=modular-108";
 
 async function bootstrap() {
   const lifecycle = createLifecycle("mica-game");

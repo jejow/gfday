@@ -75,7 +75,9 @@ export function createFinalGiftController({ lifecycle, audio: gameAudio }) {
   function loadLetter() {
     if (!letterPromise) {
       letterPromise = fetch(absoluteUrl(FINAL_GIFT.letter), {
-        cache: "force-cache",
+        // Surat adalah konten personal yang paling sering diubah menjelang
+        // deploy, jadi selalu ambil versi terbaru tanpa cache browser lama.
+        cache: "no-store",
       })
         .then((response) => {
           if (!response.ok) throw new Error("Surat hadiah tidak ditemukan.");
