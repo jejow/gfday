@@ -1,0 +1,1520 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Letter for Mica</title>
+    <link rel="icon" href="asset/custom/cozy_pixel_envelope.png" type="image/png" />
+    <link
+      rel="preload"
+      as="image"
+      type="image/jpeg"
+      href="asset/opening_runtime/frame_000.jpg"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="asset/fonts/pixelify-sans-latin.woff2"
+      crossorigin
+      fetchpriority="low"
+    />
+    <link rel="stylesheet" href="fonts.css?v=local-fonts-1" />
+    <link rel="stylesheet" href="style.css?v=ghibli-final-gift-49" />
+    <link
+      rel="modulepreload"
+      href="js/main.js?v=modular-106"
+      fetchpriority="low"
+    />
+    <link
+      rel="prefetch"
+      href="final-gift/Locket/KWINT.glb"
+      as="fetch"
+      type="model/gltf-binary"
+      crossorigin
+    />
+    <link rel="prefetch" href="final-gift/content/photo-left.jpg" as="image" />
+    <link rel="prefetch" href="final-gift/content/photo-right.jpg" as="image" />
+    <link rel="prefetch" href="final-gift/content/music.mp3" as="audio" />
+  </head>
+  <body>
+    <!-- Device and Fullscreen Restriction Overlay -->
+    <div id="restriction-overlay" class="restriction-active">
+      <div class="restriction-card">
+        <div id="restriction-mobile-msg" class="restriction-msg-hidden">
+          <div class="restriction-icon">
+            <svg
+              viewBox="0 0 24 24"
+              width="64"
+              height="64"
+              fill="none"
+              stroke="#5a3c26"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+          </div>
+          <h2>Petualangan Ini Butuh Layar Lebih Luas</h2>
+          <p>
+            Buka lewat laptop atau PC, ya. Dunia kecil ini punya banyak detail
+            yang akan lebih nyaman dilihat di layar lebar.
+          </p>
+        </div>
+        <div id="restriction-fullscreen-msg" class="restriction-msg-hidden">
+          <div class="restriction-icon">
+            <svg viewBox="0 0 24 24" width="64" height="64" fill="#6b4d3a">
+              <path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" />
+            </svg>
+          </div>
+          <h2>Masuk ke Dunia Mimpi</h2>
+          <p>
+            Gunakan layar penuh supaya cahaya, suara, dan setiap petunjuknya
+            terasa lebih dekat.
+          </p>
+          <button id="btn-fullscreen" class="ghibli-btn">
+            Masuk Layar Penuh
+          </button>
+          <p
+            id="fullscreen-error"
+            class="fullscreen-error-hidden"
+            role="alert"
+          ></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ghibli Loading Screen Overlay -->
+    <div id="loading-screen" class="loading-active">
+      <div class="loading-content">
+        <div class="loading-icon">
+          <svg viewBox="0 0 24 24" width="48" height="48" fill="#6b4d3a">
+            <path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" />
+          </svg>
+        </div>
+        <div class="loading-title">A Letter for Mica</div>
+        <div class="loading-bar-container">
+          <div id="loading-bar-fill"></div>
+        </div>
+        <div id="loading-status">Menyusun jalan menuju dunia mimpi... 0%</div>
+      </div>
+    </div>
+
+    <!-- Volume Controller Widget -->
+    <div id="volume-widget">
+      <button
+        id="volume-btn"
+        title="Suara Dunia Mimpi"
+        aria-label="Bisukan suara dunia mimpi"
+        aria-pressed="false"
+      >
+        <svg
+          class="volume-svg"
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+      </button>
+      <div id="volume-slider-container">
+        <input
+          type="range"
+          id="volume-slider"
+          min="0"
+          max="1"
+          step="0.01"
+          value="0.5"
+          aria-label="Atur suara dunia mimpi"
+        />
+        <span id="volume-percent">50%</span>
+      </div>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio
+      id="audio-prologue"
+      data-audio-key="prologue"
+      preload="auto"
+    ></audio>
+    <audio
+      id="audio-scen0"
+      data-audio-key="opening"
+      preload="auto"
+    ></audio>
+    <audio
+      id="audio-scen0-loop"
+      data-audio-key="opening"
+      preload="auto"
+    ></audio>
+    <audio
+      id="audio-transition"
+      data-audio-key="transition"
+      preload="auto"
+    ></audio>
+    <audio
+      id="audio-scen1"
+      data-audio-key="room"
+      preload="auto"
+    ></audio>
+    <audio
+      id="audio-scen1-loop"
+      data-audio-key="room"
+      preload="auto"
+    ></audio>
+    <audio
+      id="audio-ending"
+      data-audio-key="ending"
+      preload="auto"
+    ></audio>
+
+    <!-- Skenario Prolog: Suara dari Alam Bawah Sadar -->
+    <div id="prolog-screen" class="prolog-active">
+      <div id="prolog-text-container">
+        <p class="prolog-text" id="prolog-text-1">
+          "Mica, kalau kamu bisa dengar ini, berarti kamu sudah tidur. Bagus,
+          semuanya berjalan sesuai rencana."
+        </p>
+        <p class="prolog-text" id="prolog-text-2">
+          "Aku numpang sebentar di mimpimu malam ini. Tenang, tempat ini aman."
+        </p>
+        <p class="prolog-text" id="prolog-text-3">
+          "Aku memang mengunci jalan keluarnya, tapi bukan buat menahanmu. Ada
+          sesuatu yang ingin kutunjukkan."
+        </p>
+        <p class="prolog-text" id="prolog-text-4">
+          "Cari Kunci Emasnya. Setelah itu, buka pintu terakhir dan temui aku di
+          seberang."
+        </p>
+        <p class="prolog-text" id="prolog-text-5">
+          "Nggak perlu buru-buru. Aku tunggu."
+        </p>
+      </div>
+    </div>
+
+    <!-- Skenario 0: Opening -->
+    <div id="scene-0" class="scene active">
+      <!-- HD JPG frame sequence rendered into one lightweight canvas -->
+      <div id="opening-bg-container">
+        <canvas
+          id="opening-bg-animation"
+          width="1280"
+          height="720"
+          alt=""
+          aria-hidden="true"
+        ></canvas>
+      </div>
+
+      <!-- Floating particles container (for dust) -->
+      <div id="particles-container"></div>
+
+      <!-- Glowing fireflies container -->
+      <div id="fireflies-container"></div>
+
+      <div class="opening-card">
+        <h1>A Letter for Mica</h1>
+        <p class="subtitle">
+          Sebuah perjalanan kecil di antara cahaya dan mimpi.
+        </p>
+
+        <button id="btn-start" class="ghibli-btn">Mulai Perjalanan</button>
+      </div>
+    </div>
+
+    <!-- Skenario 1: Home -->
+    <div id="scene-1" class="scene">
+      <!-- Background layers -->
+      <div id="home-bg-empty" class="home-bg"></div>
+      <div id="home-bg-furnished" class="home-bg">
+        <!-- Interactive / Manually Positioned Objects -->
+        <img
+          src="asset/scene1_home/segmented_in_home_objek/obj_1.png"
+          id="item-armchair"
+          width="581"
+          height="572"
+          class="room-decor interactive-decor"
+          style="
+            left: 1.341%;
+            top: 54.166%;
+            width: 24.934%;
+            height: 43.982%;
+            z-index: 3;
+          "
+          data-item="armchair"
+          title="Kursi di Sudut Kamar"
+        />
+        <img
+          src="asset/scene1_home/segmented_in_home_objek/obj_3.png"
+          id="item-table"
+          width="473"
+          height="371"
+          class="room-decor interactive-decor"
+          style="
+            left: 21.06%;
+            top: 63.075%;
+            width: 16.978%;
+            height: 23.859%;
+            z-index: 2;
+          "
+          data-item="table"
+          title="Meja Kayu Tua"
+        />
+        <img
+          src="asset/scene1_home/segmented_in_home_objek/obj_2_empty.png"
+          id="item-plant"
+          width="278"
+          height="359"
+          class="room-decor interactive-decor"
+          data-grown-src="asset/scene1_home/segmented_in_home_objek/obj_2.png"
+          style="
+            left: 21.438%;
+            top: 48.513%;
+            width: 8.531%;
+            height: 19.737%;
+            z-index: 4;
+          "
+          data-item="plant"
+          title="Pot Berisi Tanah Kering"
+        />
+        <img
+          src="asset/scene1_home/segmented_in_home_objek/obj_4.png"
+          id="item-books"
+          width="358"
+          height="256"
+          class="room-decor interactive-decor"
+          style="
+            left: 29.435%;
+            top: 59.356%;
+            width: 7.302%;
+            height: 9.356%;
+            z-index: 4;
+          "
+          data-item="books"
+          title="Buku-Buku Berdebu"
+        />
+        <img
+          src="asset/scene1_home/segmented_in_home_objek/obj_5.png"
+          id="item-cup"
+          width="158"
+          height="158"
+          class="room-decor interactive-decor"
+          style="
+            left: 28.717%;
+            top: 64.64%;
+            width: 2.915%;
+            height: 5.222%;
+            z-index: 5;
+          "
+          data-item="table"
+          title="Cangkir yang Dingin"
+        />
+        <img
+          src="asset/scene1_home/segmented_in_home_objek/obj_10.png"
+          id="item-bird"
+          width="139"
+          height="124"
+          class="room-decor interactive-decor"
+          style="
+            left: 34.625%;
+            top: 53.942%;
+            width: 3.115%;
+            height: 4.978%;
+            z-index: 5;
+          "
+          data-item="bird"
+          title="Burung Kayu Penunjuk Arah"
+        />
+        <img
+          src="asset/scene1_home/segmented_in_home_objek/obj_9.png"
+          id="item-cat"
+          width="319"
+          height="176"
+          class="room-decor interactive-decor"
+          style="
+            left: 28.661%;
+            top: 84.358%;
+            width: 10.178%;
+            height: 10.061%;
+            z-index: 4;
+          "
+          data-item="cat"
+          title="Kucing yang Tertidur"
+        />
+        <img
+          src="asset/scene1_home/segmented_in_home_objek/obj_8.png"
+          id="item-boots"
+          width="480"
+          height="222"
+          class="room-decor interactive-decor"
+          style="
+            left: 45.84%;
+            top: 62.982%;
+            width: 10.531%;
+            height: 8.726%;
+            z-index: 3;
+          "
+          data-item="boots"
+          title="Sepatu Berlumpur"
+        />
+        <img
+          src="asset/scene1_home/segmented_in_home_objek/obj_14.png"
+          id="item-lantern"
+          width="96"
+          height="234"
+          class="room-decor interactive-decor"
+          style="
+            left: 73.243%;
+            top: 21.331%;
+            width: 2.912%;
+            height: 12.717%;
+            z-index: 2;
+          "
+          data-item="lantern"
+          title="Lentera Dinding"
+        />
+
+        <!-- Fireplace decorations (from segmented_inhome_objek2) -->
+        <img
+          src="asset/scene1_home/segmented_inhome_objek2/obj_1.png"
+          id="item-bottle"
+          width="86"
+          height="136"
+          class="room-decor interactive-decor"
+          style="
+            left: 89.736%;
+            top: 39.673%;
+            width: 2.288%;
+            height: 6.482%;
+            z-index: 3;
+          "
+          data-item="bottle"
+          title="Botol Kaca Kecil"
+        />
+        <img
+          src="asset/scene1_home/segmented_inhome_objek2/obj_2.png"
+          id="item-duck"
+          width="230"
+          height="143"
+          class="room-decor interactive-decor"
+          style="
+            left: 82.802%;
+            top: 39.627%;
+            width: 6.002%;
+            height: 6.686%;
+            z-index: 3;
+          "
+          data-item="fireplace"
+          title="Bebek Kayu Kecil"
+        />
+        <img
+          src="asset/scene1_home/segmented_inhome_objek2/obj_3.png"
+          id="item-wood"
+          width="220"
+          height="56"
+          class="room-decor interactive-decor"
+          style="
+            left: 77.666%;
+            top: 43.952%;
+            width: 4.957%;
+            height: 2.261%;
+            z-index: 3;
+          "
+          data-item="fireplace"
+          title="Kayu Perapian"
+        />
+        <img
+          src="asset/scene1_home/fireplace_fire.png"
+          id="item-fireplace-flame"
+          width="202"
+          height="179"
+          class="room-decor interactive-decor"
+          style="
+            left: 82.921%;
+            top: 57.943%;
+            width: 7.340%;
+            height: 11.654%;
+            z-index: 4;
+          "
+          data-item="fireplace"
+          title="Api dan Kayu Perapian"
+          alt="Api, bara, dan kayu perapian"
+        />
+        <!-- Door hotspot follows the perspective of the visible door leaf. -->
+        <div
+          id="item-door"
+          class="interactive-decor"
+          style="
+            position: absolute;
+            left: 66.5%;
+            top: 37.37%;
+            width: 4.55%;
+            height: 24.35%;
+            z-index: 1;
+            cursor: pointer;
+          "
+          data-hit-polygon="0,0 1,0.12 1,1 0,1"
+          data-item="door"
+          title="Pintu yang Terkunci"
+        ></div>
+      </div>
+
+      <!-- Window lighting rays -->
+      <div id="home-window-rays"></div>
+
+      <!-- Fireplace glow overlay -->
+      <div id="home-fireplace-glow"></div>
+
+      <!-- Floating dust motes inside the room -->
+      <div id="home-dust-container"></div>
+
+      <!-- Gold magic sparkles container -->
+      <div id="home-sparkles-container"></div>
+
+      <div
+        id="scene-loading-status"
+        class="scene-loading-status-hidden"
+        role="status"
+        aria-live="polite"
+      >
+        Menyalakan lentera di Kamar Senja...
+      </div>
+
+      <!-- Search game banner/prompt -->
+      <div id="search-prompt" class="search-prompt-hidden">
+        <div class="puzzle-guide-copy">
+          <span id="puzzle-objective-step">JEJAK 1 / 5</span>
+          <p id="puzzle-objective-text">
+            Kamar ini terlalu rapi. Kalau Juu meninggalkan jejak, pasti ada
+            satu pola yang sengaja ia ganggu.
+          </p>
+          <p id="puzzle-clue-text" class="puzzle-clue-hidden"></p>
+        </div>
+        <div class="puzzle-guide-actions">
+          <button
+            id="puzzle-hint-button"
+            type="button"
+            aria-label="Amati dua benda berbeda lagi untuk membuka petunjuk"
+            disabled
+          >
+            Amati 2 Benda
+          </button>
+          <button
+            id="puzzle-reread-button"
+            type="button"
+            aria-label="Baca kembali isi surat"
+            hidden
+          >
+            Baca Surat Lagi
+          </button>
+        </div>
+        <div class="puzzle-progress" aria-label="Jejak perjalanan">
+          <span data-puzzle-progress-index="0"></span>
+          <span data-puzzle-progress-index="1"></span>
+          <span data-puzzle-progress-index="2"></span>
+          <span data-puzzle-progress-index="3"></span>
+          <span data-puzzle-progress-index="4"></span>
+        </div>
+      </div>
+
+      <!-- Key Reward Overlay -->
+      <div
+        id="key-reward-container"
+        class="key-reward-hidden"
+        role="button"
+        tabindex="-1"
+        aria-label="Ambil Kunci Emas"
+        aria-hidden="true"
+        data-reveal-phase="hidden"
+      >
+        <div class="key-reward-overlay-bg"></div>
+        <div class="key-reward-glow"></div>
+        <img
+          src="asset/scene1_home/key_runtime.png"
+          id="key-reward-image"
+          width="1408"
+          height="768"
+          alt="Kunci Emas"
+        />
+        <div class="key-reward-title">KUNCI EMAS DITEMUKAN</div>
+        <div class="key-reward-subtitle">
+          Ambil kuncinya dan lanjutkan perjalanan
+        </div>
+      </div>
+
+      <!-- Magic Letter (Draggable) -->
+      <div
+        id="draggable-letter"
+        class="draggable-letter-hidden"
+        draggable="false"
+        role="img"
+        tabindex="-1"
+        aria-label="Amplop misterius. Seret ke lentera untuk membukanya."
+        aria-describedby="letter-tooltip"
+        aria-hidden="true"
+        style="user-select: none; -webkit-user-drag: none"
+      >
+        <img
+          src="asset/custom/cozy_pixel_envelope.png"
+          width="914"
+          height="757"
+          alt="Amplop Surat"
+          style="
+            width: 80px;
+            height: auto;
+            image-rendering: pixelated;
+            display: block;
+          "
+        />
+        <span id="letter-tooltip" class="letter-tooltip">
+          Tekan dan tahan untuk dibawa
+        </span>
+      </div>
+
+      <!-- Letter Message Popup Overlay -->
+      <div
+        id="letter-popup"
+        class="letter-popup-hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Petunjuk surat"
+        aria-hidden="true"
+      >
+        <div class="letter-popup-bg"></div>
+        <div class="letter-popup-content">
+          <div
+            class="letter-close-btn"
+            role="button"
+            tabindex="-1"
+            aria-label="Tutup surat"
+          >
+            &times;
+          </div>
+          <div class="letter-body">
+            <p>
+              "Senja disimpan dalam kaca, cukup dekat untuk memandang bara
+              tanpa tersentuh olehnya."
+            </p>
+            <p>
+              "Yang tampak kering belum tentu selesai. Kembalikan hangat itu,
+              lalu lihat apa yang dijaganya."
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Letter burned / retry overlay -->
+      <div
+        id="game-over-overlay"
+        class="game-over-hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="game-over-title"
+        aria-describedby="game-over-message"
+        aria-hidden="true"
+      >
+        <div class="game-over-shade"></div>
+        <img
+          id="game-over-mica"
+          src="asset/gameover/mica_disappointed.png"
+          width="929"
+          height="1694"
+          alt="Mica terlihat kecewa karena suratnya terbakar"
+        />
+        <div class="game-over-content">
+          <div class="game-over-card">
+            <span class="game-over-label">GAME OVER</span>
+            <h2 id="game-over-title">Suratnya menjadi abu.</h2>
+            <p id="game-over-message">
+              Api perapian terlalu besar. Petunjuk di dalam amplop habis
+              sebelum sempat dibaca.
+            </p>
+            <button id="game-over-retry" type="button" tabindex="-1">
+              Coba Lagi
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Skenario 2: Perpustakaan Awan -->
+    <div id="scene-2" class="scene library-scene" aria-hidden="true">
+      <div id="library-stage">
+        <div id="library-camera">
+        <img
+          id="library-background"
+          class="library-full-layer"
+          data-library-src="asset/scene2_library_manual_v1/background/library_clean_plate_aligned.png"
+          width="1672"
+          height="941"
+          alt=""
+          aria-hidden="true"
+        />
+        <img
+          id="library-background-open"
+          class="library-full-layer"
+          data-library-src="asset/scene2_library_manual_v1/background/library_clean_plate_passage_open_v3.png"
+          width="1672"
+          height="941"
+          alt=""
+          aria-hidden="true"
+        />
+
+        <div id="library-atmosphere" aria-hidden="true">
+          <div class="library-light-breath"></div>
+          <span class="library-dust library-dust-1"></span>
+          <span class="library-dust library-dust-2"></span>
+          <span class="library-dust library-dust-3"></span>
+          <span class="library-dust library-dust-4"></span>
+          <span class="library-dust library-dust-5"></span>
+          <span class="library-dust library-dust-6"></span>
+          <span class="library-dust library-dust-7"></span>
+          <span class="library-dust library-dust-8"></span>
+        </div>
+
+        <div id="library-object-layer">
+          <img
+            id="library-shelf-light"
+            class="library-object library-interactive library-shelf"
+            data-library-src="asset/scene2_library_manual_v1/editor_objects/shelf_left.png"
+            data-library-item="shelf-light"
+            width="237"
+            height="378"
+            alt="Rak buku yang terkena cahaya jendela"
+            title="Rak di Batas Cahaya"
+          />
+          <div
+            id="library-target-shelf"
+            class="library-object library-interactive library-shelf library-split-shelf"
+            data-library-item="target-shelf"
+            role="button"
+            aria-expanded="false"
+            aria-label="Periksa rak buku walnut di bawah bayangan balkon"
+            title="Rak di Bawah Balkon"
+          >
+            <div class="library-split-shelf-half library-split-shelf-left">
+              <img
+                id="library-target-shelf-left"
+                class="library-split-shelf-panel"
+                data-library-src="asset/scene2_library_modular_v2/runtime/shelves/shelf_center_empty_left.png"
+                width="496"
+                height="1296"
+                alt=""
+                aria-hidden="true"
+              />
+              <img
+                id="library-shelf-book-moss"
+                class="library-shelf-item library-shelf-book library-interactive library-shelf-book-moss"
+                data-library-src="asset/scene2_library_modular_v1/runtime/items/book_moss_green.png"
+                data-library-item="book-moss-green"
+                data-library-panel="left"
+                data-library-slot="top-1"
+                width="256"
+                height="640"
+                role="button"
+                alt="Buku hijau lumut dengan lambang daun"
+                title="Buku Hijau Lumut"
+              />
+              <img
+                id="library-shelf-book-rust"
+                class="library-shelf-item library-shelf-book library-interactive library-shelf-book-rust"
+                data-library-src="asset/scene2_library_modular_v1/runtime/items/book_rust_brown.png"
+                data-library-item="book-rust-brown"
+                data-library-panel="left"
+                data-library-slot="top-2"
+                width="256"
+                height="640"
+                role="button"
+                alt="Buku cokelat karat dengan lambang daun"
+                title="Buku Cokelat Karat"
+              />
+              <img
+                id="library-shelf-book-rain"
+                class="library-shelf-item library-shelf-book library-interactive library-shelf-book-rain"
+                data-library-src="asset/scene2_library_modular_v1/runtime/items/book_rain_blue.png"
+                data-library-item="book-rain-blue"
+                data-library-panel="left"
+                data-library-slot="top-3"
+                width="256"
+                height="640"
+                role="button"
+                alt="Buku biru hujan dengan lambang tetes air"
+                title="Buku Biru Hujan"
+              />
+              <img
+                id="library-shelf-book-burgundy"
+                class="library-shelf-item library-shelf-book library-interactive library-shelf-book-burgundy"
+                data-library-src="asset/scene2_library_modular_v1/runtime/items/book_burgundy_feather.png"
+                data-library-item="book-burgundy-feather"
+                data-library-panel="left"
+                data-library-slot="top-4"
+                width="256"
+                height="640"
+                role="button"
+                alt="Buku burgundy dengan lambang bulu pena"
+                title="Buku Bulu Pena"
+              />
+              <img
+                id="library-shelf-book-amber"
+                class="library-shelf-item library-shelf-book library-interactive library-shelf-book-amber"
+                data-library-src="asset/scene2_library_modular_v1/runtime/items/book_amber_ochre.png"
+                data-library-item="book-amber-ochre"
+                data-library-panel="left"
+                data-library-slot="middle-1"
+                width="256"
+                height="640"
+                role="button"
+                alt="Buku oker hangat dengan lambang bintang"
+                title="Buku Oker"
+              />
+              <img
+                id="library-target-book-visual"
+                class="library-shelf-item library-shelf-book library-shelf-book-ivory"
+                data-library-src="asset/scene2_library_modular_v1/runtime/items/book_ivory_nameless.png"
+                data-library-panel="left"
+                data-library-slot="middle-target"
+                width="256"
+                height="640"
+                alt=""
+                aria-hidden="true"
+              />
+              <img
+                id="library-shelf-book-teal"
+                class="library-shelf-item library-shelf-book library-interactive library-shelf-book-teal"
+                data-library-src="asset/scene2_library_modular_v1/runtime/items/book_teal_moon.png"
+                data-library-item="book-teal-moon"
+                data-library-panel="left"
+                data-library-slot="middle-3"
+                width="256"
+                height="640"
+                role="button"
+                alt="Buku teal dengan lambang bulan sabit"
+                title="Buku Bulan Sabit"
+              />
+              <button
+                id="library-target-book"
+                class="library-book-hotspot"
+                type="button"
+                aria-label="Periksa buku gading tanpa judul pada rak tengah"
+                title="Buku tanpa judul"
+              ></button>
+              <img
+                id="library-shelf-chest"
+                class="library-shelf-item library-interactive library-shelf-chest"
+                data-library-src="asset/scene2_library_modular_v1/runtime/items/small_wooden_chest.png"
+                data-library-item="small-wooden-chest"
+                data-library-panel="left"
+                data-library-slot="bottom-1"
+                width="640"
+                height="400"
+                role="button"
+                alt="Peti kayu kecil di rak bawah"
+                title="Peti Kayu Kecil"
+              />
+              <img
+                id="library-shelf-book-charcoal"
+                class="library-shelf-item library-shelf-book library-interactive library-shelf-book-charcoal"
+                data-library-src="asset/scene2_library_modular_v1/runtime/items/book_charcoal_compass.png"
+                data-library-item="book-charcoal-compass"
+                data-library-panel="left"
+                data-library-slot="bottom-2"
+                width="256"
+                height="640"
+                role="button"
+                alt="Buku arang dengan lambang kompas"
+                title="Buku Kompas"
+              />
+              <img
+                id="library-shelf-book-lavender"
+                class="library-shelf-item library-shelf-book library-interactive library-shelf-book-lavender"
+                data-library-src="asset/scene2_library_modular_v1/runtime/items/book_lavender_flower.png"
+                data-library-item="book-lavender-flower"
+                data-library-panel="left"
+                data-library-slot="bottom-3"
+                width="256"
+                height="640"
+                role="button"
+                alt="Buku lavender dengan lambang bunga kecil"
+                title="Buku Bunga"
+              />
+            </div>
+            <div class="library-split-shelf-half library-split-shelf-right">
+              <img
+                id="library-target-shelf-right"
+                class="library-split-shelf-panel"
+                data-library-src="asset/scene2_library_modular_v2/runtime/shelves/shelf_center_empty_right.png"
+                width="496"
+                height="1296"
+                alt=""
+                aria-hidden="true"
+              />
+              <img
+                id="library-shelf-book-umber"
+                class="library-shelf-item library-shelf-book library-interactive library-shelf-book-umber"
+                data-library-src="asset/scene2_library_modular_v1/runtime/items/book_umber_river.png"
+                data-library-item="book-umber-river"
+                data-library-panel="right"
+                data-library-slot="top-1"
+                width="256"
+                height="640"
+                role="button"
+                alt="Buku umber dengan lambang aliran sungai"
+                title="Buku Aliran Sungai"
+              />
+              <img
+                id="library-shelf-book-navy"
+                class="library-shelf-item library-shelf-book library-interactive library-shelf-book-navy"
+                data-library-src="asset/scene2_library_modular_v1/runtime/items/book_navy_bridge.png"
+                data-library-item="book-navy-bridge"
+                data-library-panel="right"
+                data-library-slot="top-2"
+                width="256"
+                height="640"
+                role="button"
+                alt="Buku navy dengan lambang jembatan"
+                title="Buku Jembatan"
+              />
+              <img
+                id="library-shelf-plant"
+                class="library-shelf-item library-interactive library-shelf-plant"
+                data-library-src="asset/scene2_library_modular_v1/runtime/items/potted_leaf_plant.png"
+                data-library-item="potted-leaf-plant"
+                data-library-panel="right"
+                data-library-slot="top-3"
+                width="576"
+                height="560"
+                role="button"
+                alt="Tanaman daun kecil dalam pot tanah liat"
+                title="Tanaman Rak"
+              />
+              <img
+                id="library-shelf-book-stack"
+                class="library-shelf-item library-interactive library-shelf-book-stack"
+                data-library-src="asset/scene2_library_modular_v1/runtime/items/horizontal_book_stack.png"
+                data-library-item="horizontal-book-stack"
+                data-library-panel="right"
+                data-library-slot="bottom-3"
+                width="640"
+                height="400"
+                role="button"
+                alt="Tumpukan tiga buku mendatar"
+                title="Tumpukan Buku"
+              />
+              <img
+                id="library-shelf-armillary"
+                class="library-shelf-item library-interactive library-shelf-armillary"
+                data-library-src="asset/scene2_library_modular_v1/runtime/items/brass_armillary.png"
+                data-library-item="brass-armillary"
+                data-library-panel="right"
+                data-library-slot="middle-1"
+                width="512"
+                height="640"
+                role="button"
+                alt="Bola armiler kuningan kecil"
+                title="Bola Armiler"
+              />
+              <img
+                id="library-shelf-orb-clock"
+                class="library-shelf-item library-interactive library-shelf-orb-clock"
+                data-library-src="asset/scene2_library_modular_v1/runtime/items/brass_orb_clock.png"
+                data-library-item="brass-orb-clock"
+                data-library-panel="right"
+                data-library-slot="middle-2"
+                width="512"
+                height="560"
+                role="button"
+                alt="Jam bola kuningan kecil"
+                title="Jam Bola Kuningan"
+              />
+              <img
+                id="library-shelf-book-olive"
+                class="library-shelf-item library-shelf-book library-interactive library-shelf-book-olive"
+                data-library-src="asset/scene2_library_modular_v1/runtime/items/book_olive_mountain.png"
+                data-library-item="book-olive-mountain"
+                data-library-panel="right"
+                data-library-slot="bottom-1"
+                width="256"
+                height="640"
+                role="button"
+                alt="Buku olive dengan lambang gunung"
+                title="Buku Gunung"
+              />
+              <img
+                id="library-shelf-book-cream"
+                class="library-shelf-item library-shelf-book library-interactive library-shelf-book-cream"
+                data-library-src="asset/scene2_library_modular_v1/runtime/items/book_cream_sun.png"
+                data-library-item="book-cream-sun"
+                data-library-panel="right"
+                data-library-slot="bottom-2"
+                width="256"
+                height="640"
+                role="button"
+                alt="Buku krem dengan lambang matahari terbit"
+                title="Buku Matahari"
+              />
+            </div>
+          </div>
+          <img
+            id="library-target-book-pulled"
+            class="library-object"
+            data-library-src="asset/scene2_library_modular_v2/runtime/books/book_middle_03.png"
+            width="239"
+            height="497"
+            alt=""
+            aria-hidden="true"
+          />
+          <img
+            id="library-shelf-shadow"
+            class="library-object library-interactive library-shelf"
+            data-library-src="asset/scene2_library_manual_v1/editor_objects/shelf_right.png"
+            data-library-item="shelf-shadow"
+            width="260"
+            height="359"
+            alt="Rak buku di area teduh"
+            title="Rak Teduh di Sisi Kanan"
+          />
+          <img
+            id="library-wooden-bird"
+            class="library-object library-interactive"
+            data-library-src="asset/scene2_library_manual_v1/editor_objects/wooden_bird.png"
+            data-library-item="wooden-bird"
+            width="137"
+            height="78"
+            alt="Burung kayu dengan paruh mengarah ke kanan"
+            title="Penjaga Burung Kayu"
+          />
+
+          <img
+            id="library-catalog-desk"
+            class="library-object library-interactive"
+            data-library-src="asset/scene2_library_modular_v2/runtime/table/catalog_desk_empty.png"
+            data-library-item="catalog-desk"
+            width="1740"
+            height="916"
+            alt="Meja katalog walnut di tengah perpustakaan"
+            title="Meja Katalog"
+          />
+          <button
+            id="library-catalog-card"
+            class="library-catalog-hotspot"
+            data-library-panel="table"
+            data-library-slot="catalog-letter"
+            type="button"
+            aria-label="Baca kartu katalog tanpa judul"
+            title="Kartu Tanpa Judul"
+          >
+            <img
+              id="library-catalog-letter"
+              data-library-src="asset/scene2_library_modular_v2/runtime/table/catalog_letter_upright.png"
+              width="304"
+              height="272"
+              alt="Surat tanpa judul pada penyangga kuningan"
+            />
+          </button>
+
+          <img
+            id="library-rolling-ladder"
+            class="library-object library-interactive library-prop"
+            data-library-src="asset/scene2_library_manual_v1/editor_objects/rolling_ladder.png"
+            data-library-item="rolling-ladder"
+            width="231"
+            height="401"
+            alt="Tangga geser perpustakaan"
+            title="Tangga Geser"
+          />
+          <img
+            id="library-return-cart"
+            class="library-object library-interactive library-prop"
+            data-library-src="asset/scene2_library_manual_v1/editor_objects/return_book_cart.png"
+            data-library-item="return-cart"
+            width="273"
+            height="279"
+            alt="Kereta pengembalian buku"
+            title="Kereta Pengembalian Buku"
+          />
+          <img
+            id="library-reading-chair"
+            class="library-object library-interactive library-prop"
+            data-library-src="asset/scene2_library_manual_v1/editor_objects/reading_chair.png"
+            data-library-item="reading-chair"
+            width="210"
+            height="272"
+            alt="Kursi baca hijau lumut"
+            title="Kursi Baca"
+          />
+          <img
+            id="library-reading-lamp"
+            class="library-object library-interactive library-prop"
+            data-library-src="asset/scene2_library_manual_v1/editor_objects/reading_lamp_table.png"
+            data-library-item="reading-lamp"
+            width="115"
+            height="200"
+            alt="Lampu baca kuningan di atas meja kecil"
+            title="Lampu dan Meja Baca"
+          />
+          <img
+            id="library-window-fern"
+            class="library-object library-interactive library-prop"
+            data-library-src="asset/scene2_library_manual_v1/editor_objects/window_fern.png"
+            data-library-item="window-fern"
+            width="100"
+            height="130"
+            alt="Tanaman pakis kecil di ambang jendela"
+            title="Tanaman di Ambang Jendela"
+          />
+          <img
+            id="library-silent-clock"
+            class="library-object library-interactive library-prop"
+            data-library-src="asset/scene2_library_manual_v1/editor_objects/silent_wall_clock.png"
+            data-library-item="silent-clock"
+            width="70"
+            height="111"
+            alt="Jam perpustakaan tanpa jarum detik"
+            title="Jam yang Sunyi"
+          />
+          <img
+            id="library-flower-book"
+            class="library-object library-interactive library-prop"
+            data-library-src="asset/scene2_library_manual_v1/editor_objects/pressed_flower_table.png"
+            data-library-item="flower-book"
+            width="321"
+            height="175"
+            alt="Meja bundar dengan buku bunga kering terbuka"
+            title="Meja Buku Bunga"
+          />
+
+          <button
+            id="library-secret-passage"
+            class="library-interactive library-passage-hidden"
+            data-library-item="secret-passage"
+            type="button"
+            disabled
+            aria-hidden="true"
+            aria-label="Masuki tangga rahasia di balik rak"
+            title="Jalan ke Bagian Dalam Perpustakaan"
+          ></button>
+        </div>
+
+        <div id="library-ambient-pages" aria-hidden="true">
+          <img
+            class="library-loose-page library-loose-page-1"
+            data-library-src="asset/scene2_library/effects/loose_page_01.png"
+            width="420"
+            height="420"
+            alt=""
+          />
+          <img
+            class="library-loose-page library-loose-page-2"
+            data-library-src="asset/scene2_library/effects/loose_page_02.png"
+            width="420"
+            height="420"
+            alt=""
+          />
+          <img
+            class="library-loose-page library-loose-page-3"
+            data-library-src="asset/scene2_library/effects/loose_page_03.png"
+            width="420"
+            height="420"
+            alt=""
+          />
+          <img
+            class="library-loose-page library-loose-page-4"
+            data-library-src="asset/scene2_library/effects/loose_page_04.png"
+            width="512"
+            height="512"
+            alt=""
+          />
+          <img
+            class="library-loose-page library-loose-page-5"
+            data-library-src="asset/scene2_library/effects/loose_page_05.png"
+            width="512"
+            height="512"
+            alt=""
+          />
+        </div>
+        </div>
+
+        <div id="library-location-title" class="library-location-hidden">
+          <img
+            data-library-src="asset/scene2_library/ui/chapter_title_frame.png"
+            width="1400"
+            height="260"
+            alt=""
+            aria-hidden="true"
+          />
+          <div>
+            <span>Bab II</span>
+            <h2>Perpustakaan Awan</h2>
+            <p>Tempat setiap jalan disimpan sebagai cerita.</p>
+          </div>
+        </div>
+
+        <section
+          id="library-guide"
+          class="library-guide-hidden"
+          aria-label="Petunjuk Perpustakaan Awan"
+        >
+          <div class="library-guide-copy">
+            <span id="library-objective-step">JEJAK 1 / 3</span>
+            <p id="library-objective-text">
+              Meja di tengah menyimpan satu-satunya benda yang sengaja
+              dibiarkan terbuka.
+            </p>
+          </div>
+          <div class="library-guide-actions">
+            <button id="library-hint-button" type="button" hidden disabled>
+              Lihat Petunjuk
+            </button>
+            <button id="library-reread-card" type="button" hidden>
+              Baca Kartu Lagi
+            </button>
+          </div>
+          <div class="library-progress" aria-label="Progres puzzle perpustakaan">
+            <span data-library-progress="0"></span>
+            <span data-library-progress="1"></span>
+            <span data-library-progress="2"></span>
+          </div>
+        </section>
+      </div>
+
+      <button
+        id="library-focus-back"
+        type="button"
+        aria-label="Kembali melihat seluruh perpustakaan"
+      >
+        <span aria-hidden="true">←</span>
+        Lihat seluruh ruangan
+      </button>
+
+      <div
+        id="library-catalog-popup"
+        class="library-popup-hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="library-catalog-title"
+        aria-hidden="true"
+      >
+        <div class="library-popup-shade"></div>
+        <div class="library-catalog-card">
+          <img
+            data-library-src="asset/scene2_library/puzzle/catalog_card_popup.png"
+            width="1100"
+            height="720"
+            alt=""
+            aria-hidden="true"
+          />
+          <div class="library-catalog-copy">
+            <span>KATALOG TANPA JUDUL</span>
+            <h2 id="library-catalog-title">Baca ruang di antara benda-benda.</h2>
+            <p>Di bawah pintu yang tak dapat dicapai, rumah kayu menyimpan jalanku.</p>
+            <p>Aku tak tinggal dekat langit-langit, juga tak menunggu dekat lantai.</p>
+            <p>
+              Dua lumut berdiri berurutan di kiriku. Sebelum hujan datang,
+              warna tanah memanjang di kananku.
+            </p>
+            <small>— Temukan punggung yang tak sempat diberi nama.</small>
+            <button id="library-catalog-close" type="button">Tutup Kartu</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="library-exit-veil" aria-hidden="true"></div>
+
+      <div
+        id="library-spine-puzzle"
+        class="library-popup-hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="library-spine-title"
+        aria-hidden="true"
+      >
+        <div class="library-popup-shade"></div>
+        <div class="library-spine-card">
+          <h2 id="library-spine-title">Susun Perjalanan yang Terpotong</h2>
+          <p class="library-spine-rules">
+            Lembah membuka kisah. Air mencapai jembatan sebelum batu menjadi
+            jalan. Jembatan dan jalan tak menyisakan celah. Rumah menunggu
+            paling jauh dari jendela.
+          </p>
+          <div class="library-spine-board">
+            <img
+              id="library-spine-panorama-source"
+              class="library-preload-only"
+              data-library-src="asset/scene2_library/puzzle/spine_panorama_opening_v3.jpg"
+              width="1920"
+              height="1080"
+              alt=""
+              aria-hidden="true"
+            />
+            <img
+              class="library-spine-panel-image"
+              data-library-src="asset/scene2_library/puzzle/spine_arrangement_panel.png"
+              width="1672"
+              height="941"
+              alt=""
+              aria-hidden="true"
+            />
+            <img
+              id="library-spine-solution-glow"
+              data-library-src="asset/scene2_library/puzzle/spine_solution_glow.png"
+              width="1672"
+              height="941"
+              alt=""
+              aria-hidden="true"
+            />
+            <div id="library-spine-list" role="list" aria-label="Lima punggung buku"></div>
+          </div>
+          <div class="library-spine-controls">
+            <button id="library-spine-close" type="button">
+              Amati Rak Lagi
+            </button>
+            <button id="library-spine-left" type="button" disabled>
+              Geser ke Kiri
+            </button>
+            <button id="library-spine-right" type="button" disabled>
+              Geser ke Kanan
+            </button>
+            <button id="library-spine-submit" type="button">
+              Periksa Susunan
+            </button>
+          </div>
+          <p id="library-spine-status" role="status" aria-live="polite">
+            Pilih satu buku, lalu geser posisinya.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dialogue is global so the same Mica UI can serve every scene. -->
+    <div id="dialogue-blocker" class="dialogue-blocker-hidden"></div>
+    <canvas
+      id="char-mica-animation"
+      class="dialogue-hidden"
+      width="360"
+      height="640"
+      draggable="false"
+      aria-hidden="true"
+    ></canvas>
+    <div id="dialogue-container" class="dialogue-hidden">
+      <div id="dialogue-box">
+        <div id="dialogue-content">
+          <p id="dialogue-text"></p>
+        </div>
+        <div class="dialogue-prompt">▼</div>
+      </div>
+    </div>
+
+    <!-- Global Transition Elements -->
+    <div id="transition-overlay"></div>
+    <div id="transition-leaves-container"></div>
+    <div id="library-blend-papers" aria-hidden="true">
+      <canvas
+        id="library-paper-wind-canvas"
+        class="library-paper-wind-canvas"
+        width="1280"
+        height="720"
+      ></canvas>
+      <img
+        class="library-blend-paper library-blend-paper-cover"
+        src="asset/scene2_library/effects/loose_page_01.png"
+        width="512"
+        height="512"
+        alt=""
+      />
+      <img
+        class="library-blend-paper library-blend-paper-cover"
+        src="asset/scene2_library/effects/loose_page_02.png"
+        width="512"
+        height="512"
+        alt=""
+      />
+      <img
+        class="library-blend-paper library-blend-paper-cover"
+        src="asset/scene2_library/effects/loose_page_04.png"
+        width="512"
+        height="512"
+        alt=""
+      />
+      <img
+        class="library-blend-paper library-blend-paper-cover"
+        src="asset/scene2_library/effects/loose_page_05.png"
+        width="512"
+        height="512"
+        alt=""
+      />
+      <img
+        class="library-blend-paper library-blend-paper-cover"
+        src="asset/scene2_library/effects/loose_page_02.png"
+        width="512"
+        height="512"
+        alt=""
+      />
+      <img
+        class="library-blend-paper library-blend-paper-cover"
+        src="asset/scene2_library/effects/loose_page_01.png"
+        width="512"
+        height="512"
+        alt=""
+      />
+      <img
+        class="library-blend-paper library-blend-paper-cover"
+        src="asset/scene2_library/effects/loose_page_05.png"
+        width="512"
+        height="512"
+        alt=""
+      />
+      <img
+        class="library-blend-paper library-blend-paper-cover"
+        src="asset/scene2_library/effects/loose_page_04.png"
+        width="512"
+        height="512"
+        alt=""
+      />
+      <img
+        class="library-blend-paper library-blend-paper-cover"
+        src="asset/scene2_library/effects/loose_page_04.png"
+        width="512"
+        height="512"
+        alt=""
+      />
+      <img
+        class="library-blend-paper library-blend-paper-cover"
+        src="asset/scene2_library/effects/loose_page_05.png"
+        width="512"
+        height="512"
+        alt=""
+      />
+      <img
+        class="library-blend-paper library-blend-paper-cover"
+        src="asset/scene2_library/effects/loose_page_01.png"
+        width="512"
+        height="512"
+        alt=""
+      />
+      <img
+        class="library-blend-paper library-blend-paper-cover"
+        src="asset/scene2_library/effects/loose_page_02.png"
+        width="512"
+        height="512"
+        alt=""
+      />
+      <img
+        class="library-blend-paper library-blend-paper-cover"
+        src="asset/scene2_library/effects/loose_page_05.png"
+        width="512"
+        height="512"
+        alt=""
+      />
+      <img
+        class="library-blend-paper library-blend-paper-cover"
+        src="asset/scene2_library/effects/loose_page_04.png"
+        width="512"
+        height="512"
+        alt=""
+      />
+      <img
+        class="library-blend-paper library-blend-paper-cover"
+        src="asset/scene2_library/effects/loose_page_02.png"
+        width="512"
+        height="512"
+        alt=""
+      />
+      <img
+        class="library-blend-paper library-blend-paper-cover"
+        src="asset/scene2_library/effects/loose_page_01.png"
+        width="512"
+        height="512"
+        alt=""
+      />
+      <img
+        class="library-blend-paper library-blend-paper-accent"
+        src="asset/scene2_library/effects/loose_page_03.png"
+        width="512"
+        height="512"
+        alt=""
+      />
+      <img
+        class="library-blend-paper library-blend-paper-accent"
+        src="asset/scene2_library/effects/loose_page_01.png"
+        width="512"
+        height="512"
+        alt=""
+      />
+      <img
+        class="library-blend-paper library-blend-paper-accent"
+        src="asset/scene2_library/effects/loose_page_03.png"
+        width="512"
+        height="512"
+        alt=""
+      />
+      <img
+        class="library-blend-paper library-blend-paper-accent"
+        src="asset/scene2_library/effects/loose_page_05.png"
+        width="512"
+        height="512"
+        alt=""
+      />
+    </div>
+
+    <section id="final-gift" class="final-gift" aria-hidden="true" inert hidden>
+      <div
+        id="final-gift-message"
+        class="final-gift-message"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="final-gift-title"
+      >
+        <p class="final-gift-kicker">Jejak terakhir</p>
+        <h1 id="final-gift-title">Mica, kamu berhasil sampai ke akhir.</h1>
+        <p>
+          Semua cahaya, halaman, dan pintu tadi cuma ingin membawamu ke satu
+          tempat kecil yang kusimpan khusus untukmu.
+        </p>
+        <p>
+          Nggak ada teka-teki lain setelah ini. Kamu cukup membuka hadiah
+          terakhirnya—dua kenangan, satu lagu, dan beberapa kata yang ingin
+          tetap tinggal.
+        </p>
+        <button id="final-gift-open" type="button">
+          Buka hadiah terakhir
+        </button>
+      </div>
+
+      <div
+        id="final-gift-viewer"
+        class="final-gift-viewer"
+        aria-hidden="true"
+        inert
+      >
+        <iframe
+          id="final-gift-frame"
+          title="Love locket untuk Mica"
+          src="about:blank"
+          allow="autoplay"
+        ></iframe>
+        <div id="final-gift-loading" class="final-gift-loading" role="status">
+          <span class="final-gift-spinner" aria-hidden="true"></span>
+          <p id="final-gift-loading-text">Menyiapkan hadiah terakhir…</p>
+          <button id="final-gift-retry" type="button" hidden>
+            Coba lagi
+          </button>
+        </div>
+      </div>
+
+      <audio id="final-gift-music" preload="metadata" loop></audio>
+    </section>
+
+    <script type="module" src="js/main.js?v=modular-106"></script>
+  </body>
+</html>

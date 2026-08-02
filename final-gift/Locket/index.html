@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <title>Hadiah Terakhir untuk Mica</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="pendant-select" class="hidden" aria-hidden="true"></div>
+
+    <main class="app">
+      <section class="camera-frame" aria-label="Interactive 3D locket">
+        <canvas id="scene"></canvas>
+        <div class="status" id="status">Loading…</div>
+      </section>
+    </main>
+
+    <section id="locket-loading" class="locket-loading" role="status" aria-live="polite">
+      <div class="locket-loading-card">
+        <span class="locket-loading-spinner" aria-hidden="true"></span>
+        <p class="locket-loading-kicker">Letter4U Locket</p>
+        <p id="locket-loading-text" class="locket-loading-text">Loading your keepsake…</p>
+      </div>
+    </section>
+
+    <button id="scene-open-btn" type="button" aria-hidden="true">Open</button>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "../vendor/three.module.js",
+          "three/addons/": "../vendor/addons/"
+        }
+      }
+    </script>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
